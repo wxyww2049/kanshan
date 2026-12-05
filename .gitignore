@@ -1,0 +1,15 @@
+# ---- 运行时数据 ----
+server/data/
+*.sqlite3
+*.sqlite3-journal
+*.db
+
+# ---- 系统 / 编辑器临时文件 ----
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# ---- 日志 ----
+*.log

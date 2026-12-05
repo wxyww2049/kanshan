@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>知乎 · 看山看世界</title>
+    <script defer src="mascot/character-3d.js?v=a506f24d9b2f"></script>
+    <link id="kanshan-mark" rel="icon" href="mascot/kanshan-mark.png?v=33ecf8c92acf" type="image/png" sizes="256x256" />
+    <link rel="apple-touch-icon" href="mascot/kanshan-mark.png?v=33ecf8c92acf" />
+    <link rel="stylesheet" href="style.css?v=19ce8adac83a" />
+    <script defer src="bootstrap.js?v=64fa1467f6aa" data-entry="demo.bundle.js?v=0e747c911d3c"></script>
+  </head>
+  <body>
+    <div id="phone">
+      <div id="boot-message" role="status">正在打开看山…<br />若长时间无响应，请检查网络后刷新。</div>
+      <noscript><div id="no-script-message">请启用 JavaScript 后重新打开页面。</div></noscript>
+      <div class="statusbar" aria-hidden="true">
+        <span>9:41</span
+        ><span class="indicators"
+          ><i class="cell-bars"></i
+          ><svg width="16" height="13" viewBox="0 0 20 16">
+            <path
+              d="M1 4.7a14.2 14.2 0 0 1 18 0l-2 2.2a11.1 11.1 0 0 0-14 0Zm3.3 3.9a9 9 0 0 1 11.4 0l-2 2.2a5.8 5.8 0 0 0-7.4 0Zm3.5 3.9a3.6 3.6 0 0 1 4.4 0L10 15Z"
+              fill="currentColor"
+            /></svg
+          ><i class="battery"></i
+        ></span>
+      </div>
+      <header id="header"></header>
+      <main id="page" tabindex="-1"></main>
+      <div id="page-tools"></div>
+      <nav id="nav" aria-label="主导航"></nav>
+      <button id="buddy" aria-label="刘看山：点按提问，长按说话，拖动可移动，拖到左右边缘松手收起；电脑可用 Shift 加鼠标拖动或方向键转动看山" aria-keyshortcuts="Delete ArrowLeft ArrowRight ArrowUp ArrowDown" title="点按提问">
+        <span id="buddy-figure">
+          <kan-shan state="idle"></kan-shan>
+          <span id="buddy-tip" hidden>点我提问 · 长按说话<br />选中文字也能扔给我</span>
+        </span>
+      </button>
+      <div id="buddy-stow-hint" role="status" hidden>松手收起看山 · 拖回来取消</div>
+      <div id="selection" role="toolbar" aria-label="选中文字的操作" hidden><button type="button" data-selection="ask">问看山</button><button type="button" data-selection="mark">划线</button><button type="button" data-selection="note">记笔记</button></div>
+      <div id="note" hidden></div>
+      <button type="button" id="chat-backdrop" tabindex="-1" aria-label="关闭看山窗口" hidden></button>
+      <section id="chat" role="dialog" aria-modal="true" tabindex="-1" aria-label="与看山对话" hidden>
+        <div class="chat-grab" aria-hidden="true"><i></i></div>
+        <header class="chat-bar">
+          <div class="chat-identity">
+            <kan-planet class="chat-ball"></kan-planet><strong>看山</strong>
+          </div>
+          <div class="chat-tools">
+            <button type="button" id="close-chat" aria-label="关闭看山窗口"></button>
+          </div>
+        </header>
+        <div id="chat-context"></div>
+        <div id="conversation" role="log" aria-live="polite"></div>
+        <div id="pinch-close-hint" role="status" hidden>松手收起 · 张开取消</div>
+        <div id="cite-pop" hidden></div>
+        <form id="chat-form">
+          <button type="button" id="crop-btn" aria-label="圈选屏幕提问"></button>
+          <input id="chat-input" autocomplete="off" maxlength="500" aria-label="向看山提问" placeholder="问问看山…" />
+          <button type="button" id="mic-btn" aria-label="语音提问"></button>
+          <button aria-label="发送消息" id="chat-send" disabled></button>
+        </form>
+      </section>
+      <div id="crop" hidden>
+        <div class="crop-hint"><b>圈出想问的区域</b><span>App 版可直接识别系统截图；网页版用圈选代替</span></div>
+        <div id="crop-box" hidden></div>
+        <button id="crop-cancel" type="button">取消</button>
+      </div>
+      <div id="voice" hidden role="dialog" aria-label="语音提问">
+        <div class="voice-card">
+          <div class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <meter id="voice-level" min="0" max="1" value="0" aria-label="麦克风输入音量" hidden></meter>
+          <p id="voice-status" role="status"></p>
+          <input id="voice-file" type="file" accept="audio/*" capture="user" hidden>
+          <button id="voice-system" type="button" class="plain-blue" hidden>使用系统录音或音频文件</button>
+          <div class="voice-actions"><button id="voice-action" type="button" hidden></button><button id="voice-type" type="button" hidden>改用文字</button><button id="voice-cancel" type="button">取消</button></div>
+        </div>
+      </div>
+      <div id="gate" tabindex="-1" hidden>
+        <div class="splash">
+          <button class="splash-skip" type="button" hidden>跳过</button>
+          <div class="splash-board">
+            <svg class="splash-frame" viewBox="0 0 236 322" aria-hidden="true">
+              <defs><linearGradient id="splash-ink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a72ef" /><stop offset="1" stop-color="#5ec8ff" /></linearGradient></defs>
+              <path pathLength="1" d="M8 112V12h220v100" />
+              <path pathLength="1" d="M8 210v66h60l-8 36 64-36h104v-66" />
+            </svg>
+            <div class="splash-words">
+              <span class="w1">有问题，有答案</span>
+              <span class="w2">更有<b>不同视角</b></span>
+            </div>
+          </div>
+          <div class="splash-buddy"><div class="splash-glow"></div><kan-shan state="idle" facing="right" quiet></kan-shan></div>
+          <div class="shout" role="status"></div>
+          <div class="splash-brand"><img src="wordmark.svg" alt="知乎" width="40" /><span>看山 · 看世界</span></div>
+        </div>
+        <div class="login" hidden>
+          <div class="login-hero"><div class="login-bubble">登录一下，我带你逛知乎！</div><kan-shan state="idle" facing="right" quiet></kan-shan></div>
+          <h2>登录「看山·看世界」</h2>
+          <a class="login-zhihu" href="api/auth/zhihu"><img src="zhihu.svg" alt="" width="20" height="20" />知乎账号登录</a>
+          <p class="login-tip zhihu-off" hidden>知乎登录暂不可用，请使用账号密码登录。</p>
+          <div class="login-or">账号密码登录</div>
+          <form id="login-form" autocomplete="on">
+            <input id="login-account" name="username" autocomplete="username" placeholder="账号" maxlength="64" />
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="密码" maxlength="128" />
+            <button id="login-submit" class="primary" type="submit">登录</button>
+          </form>
+          <button class="offline-enter primary" type="button" hidden>离线浏览</button>
+          <p class="login-error" role="alert"></p>
+        </div>
+      </div>
+      <div id="toast" role="status"></div>
+      <div class="safe-area" aria-hidden="true"><i></i></div>
+    </div>
+  </body>
+</html>
