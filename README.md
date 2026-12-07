@@ -2,7 +2,7 @@
 
 一个以知乎吉祥物 **刘看山** 为主角的移动端阅读 + 对话 Demo：在手机上像刷知乎一样浏览精选问答，随时把看山叫出来提问、让它用定制音色朗读、甚至听它记住你读过的内容。
 
-- 后端：**纯 Python 标准库**（无任何第三方依赖），作为同源网关代理知乎开放平台与阿里云百炼
+- 后端：**纯 Python 标准库**（无任何第三方依赖），作为同源网关代理知乎开放平台与模型服务
 - 前端：原生 JavaScript 单页应用 + Web Components（含 3D 看山）
 
 ---
@@ -27,8 +27,8 @@
 | 📖 知乎阅读 | 「推荐 / 关注 / 热榜 / 发现」四个信息流，精选知乎问答摘要 |
 | 🔍 搜索 | 搜索问题、话题、知友 |
 | 💬 看山对话 | 点按提问、长按说话，或选中任意文字直接问看山；回答带引用 |
-| 🎙️ 语音朗读 | 看山用**定制音色**朗读回答（DashScope TTS） |
-| 🎤 语音输入 | 语音转文字提问（DashScope ASR） |
+| 🎙️ 语音朗读 | 看山用**定制音色**朗读回答（语音合成） |
+| 🎤 语音输入 | 语音转文字提问（语音识别） |
 | ✏️ 划线与笔记 | 选中文字可划线、记笔记、就地提问 |
 | 🧠 记忆 | 看山记住你读过的内容，支持「总结 / 回顾」 |
 | 🔐 登录 | 知乎 OAuth 登录 + 演示账号两种方式 |
@@ -50,7 +50,7 @@ run.py ── 读取 config.yaml → 环境变量
         └── 复用 server/api.py 的后端逻辑
                 │
                 ├── 知乎开放平台  developer.zhihu.com（搜索/热榜/回答/内容详情/知乎直答）
-                └── 阿里云百炼      dashscope.aliyuncs.com（TTS / ASR）
+                └── 模型服务（TTS / ASR）
 ```
 
 | 能力 | 数据源 | 说明 |
@@ -58,8 +58,8 @@ run.py ── 读取 config.yaml → 环境变量
 | 搜索 / 热榜 / 回答 | 知乎开放平台 `zhihu_search` / `hot_list` / `question_answers` | 返回**摘要** |
 | 读原文全文 | 知乎开放平台 `content_detail` | 仅对 `KANSHAN_PUBLIC_READS` 白名单开放 |
 | 看山对话 | 知乎「知乎直答」`zhida-agent` | 流式返回 |
-| 语音朗读 | DashScope `qwen-audio-3.1-tts-plus` | 需 `KANSHAN_TTS_VOICE_ID` |
-| 语音转写 | DashScope `qwen3-asr-flash` | |
+| 语音朗读 | 语音合成模型（TTS） | 需 `KANSHAN_TTS_VOICE_ID` |
+| 语音转写 | 语音识别模型（ASR） | |
 
 ---
 
@@ -94,7 +94,7 @@ kanshan-demo/
 | 密钥 | 用途 | 申请地址 |
 | --- | --- | --- |
 | `ZHIHU_ACCESS_SECRET` | 知乎开放平台访问密钥（搜索/热榜/对话） | https://developer.zhihu.com |
-| `DASHSCOPE_API_KEY` | 阿里云百炼（语音朗读 / 语音转写） | https://bailian.console.aliyun.com |
+| `DASHSCOPE_API_KEY` | 语音/对话模型 API Key（TTS / ASR） | 请向对应模型服务申请 |
 
 > 没有密钥也能启动：前端会用仓库内置的离线种子数据渲染信息流，但「搜索 / 看山对话 / 语音」等联网功能不可用。
 
@@ -104,7 +104,7 @@ kanshan-demo/
 
 ```yaml
 ZHIHU_ACCESS_SECRET: "你的知乎开放平台密钥"
-DASHSCOPE_API_KEY:   "你的阿里云百炼密钥"
+DASHSCOPE_API_KEY:   "你的模型 API Key"
 ```
 
 想完整体验登录、对话、语音，再补充一个演示账号：
@@ -135,7 +135,7 @@ python3 run.py
 | 字段 | 必填 | 说明 |
 | --- | --- | --- |
 | `ZHIHU_ACCESS_SECRET` | ★ | 知乎开放平台访问密钥 |
-| `DASHSCOPE_API_KEY` | ★ | 阿里云百炼 API Key（TTS/ASR） |
+| `DASHSCOPE_API_KEY` | ★ | 模型 API Key（TTS/ASR） |
 | `ZHIHU_OAUTH_APP_ID` | | 知乎 OAuth 应用 ID |
 | `ZHIHU_OAUTH_APP_KEY` | | 知乎 OAuth 应用 Key |
 | `ZHIHU_OAUTH_REDIRECT_URI` | | OAuth 回调地址 |
@@ -189,4 +189,4 @@ A：知乎开放平台各接口有每日免费额度，次日自动恢复。
 
 ## 免责声明
 
-本项目为技术演示用途，不构成对知乎、阿里云或任何第三方服务/品牌/内容的官方授权。请自行遵守相关平台的服务条款与数据合规要求。
+本项目为技术演示用途，不构成对知乎或任何第三方服务/品牌/内容的官方授权。请自行遵守相关平台的服务条款与数据合规要求。
